@@ -11,7 +11,7 @@ describe('Design System Setup', () => {
     it('contains the Urdu font class', () => {
         render(<Home />)
         // Check for Urdu text
-        const urduText = screen.getByText('غیر ملکی کرنسی سیکھنے کا مرکز')
+        const urduText = screen.getByText('اسمارٹ وے لرننگ انسٹی ٹیوٹ')
         expect(urduText).toBeTruthy()
         // Verify class application on the paragraph
         expect(urduText.className).toContain('font-urdu')
