@@ -4,17 +4,24 @@ import { ArrowLeft } from "lucide-react";
 
 import { Course01Content } from "@/components/lessons/Course01Content";
 import { Course02Content } from "@/components/lessons/Course02Content";
+import { NewBasicCourseContent } from "@/components/lessons/NewBasicCourseContent";
 
 /**
  * Lesson page - dynamically renders content based on course
  * Course 1: Introduction to Markets
  * Course 2: Basic Forex Course
+ * Course 3: New Basic Forex Course (14 Topics, 70 Questions)
  */
-export default async function LessonPage({ params }: { params: { slug: string } }) {
+export default async function LessonPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     
     // Determine course ID based on lesson naming convention
-    const courseId = slug.startsWith('lesson-') ? 'course-02' : 'course-01';
+    let courseId = 'course-01';
+    if (slug.startsWith('lesson-')) {
+        courseId = 'course-02';
+    } else if (slug === 'new-basic-course' || slug === 'technical-analysis') {
+        courseId = 'course-03';
+    }
     
     const lesson = await getLesson(slug, courseId);
 
@@ -61,6 +68,7 @@ export default async function LessonPage({ params }: { params: { slug: string } 
             {/* Dynamic Content Based on Course */}
             {courseId === 'course-01' && <Course01Content />}
             {courseId === 'course-02' && <Course02Content />}
+            {courseId === 'course-03' && <NewBasicCourseContent />}
         </main>
     );
 }

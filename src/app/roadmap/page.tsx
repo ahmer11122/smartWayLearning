@@ -31,15 +31,16 @@ const chapters: ChapterData[] = [
         lessonCount: 5
     },
     {
-        slug: "technical-analysis",
-        title: "Technical Analysis & Chart Patterns",
-        urduTitle: "تکنیکی تجزیہ اور چارٹ پیٹرن",
-        description: "Master the art of reading charts and identifying trading opportunities.",
-        urduDescription: "چارٹس پڑھنے اور تجارتی مواقع کی شناخت کا فن سیکھیں",
-        duration: "20 mins",
-        status: "locked",
+        slug: "new-basic-course",
+        title: "New Basic Forex Course",
+        urduTitle: "بنیادی فاریکس ٹریڈنگ کورس",
+        description: "Complete 14-topic foundational course covering market mechanics, brokers, orders, pips, MT5, and analysis with 70 key Q&As.",
+        urduDescription: "فاریکس مارکیٹ، بروکرز، آرڈرز، پپس، ٹرینڈز اور ایم ٹی ۵ کے مکمل ۱۴ ابواب اور ۷۰ اہم وضاحتی سوال و جواب",
+        duration: "35 mins",
+        status: "available",
+        progress: 0,
         chapterNumber: 3,
-        lessonCount: 7
+        lessonCount: 14
     },
     {
         slug: "risk-management",
