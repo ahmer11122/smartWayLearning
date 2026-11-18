@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Course01Content } from "@/components/lessons/Course01Content";
 import { Course02Content } from "@/components/lessons/Course02Content";
 import { NewBasicCourseContent } from "@/components/lessons/NewBasicCourseContent";
+import { PdfExportButton } from "@/components/pdf/PdfExportButton";
 
 /**
  * Lesson page - dynamically renders content based on course
@@ -17,10 +18,13 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
     
     // Determine course ID based on lesson naming convention
     let courseId = 'course-01';
+    let chapterNum = 1;
     if (slug.startsWith('lesson-')) {
         courseId = 'course-02';
+        chapterNum = 2;
     } else if (slug === 'new-basic-course' || slug === 'technical-analysis') {
         courseId = 'course-03';
+        chapterNum = 3;
     }
     
     const lesson = await getLesson(slug, courseId);
@@ -38,16 +42,25 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             {/* Header */}
             <header className="border-b border-border bg-bg-SURFACE lg:static">
                 <div className="px-6 py-8 lg:px-12 lg:py-12">
-                    {/* Back Button */}
-                    <Link
-                        href="/roadmap"
-                        className="inline-flex items-center gap-2 text-text-SECONDARY hover:text-brand-primary transition-colors mb-6 group"
-                    >
-                        <div className="p-2 rounded-full bg-border/50 group-hover:bg-brand-primary/10 transition-colors">
-                            <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
-                        </div>
-                        <span className="font-medium">Back to Roadmap</span>
-                    </Link>
+                    {/* Top Navigation Bar: Back Button & PDF Export */}
+                    <div className="flex items-center justify-between gap-4 mb-6">
+                        <Link
+                            href="/roadmap"
+                            className="inline-flex items-center gap-2 text-text-SECONDARY hover:text-brand-primary transition-colors group"
+                        >
+                            <div className="p-2 rounded-full bg-border/50 group-hover:bg-brand-primary/10 transition-colors">
+                                <ArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                            </div>
+                            <span className="font-medium">Back to Roadmap</span>
+                        </Link>
+
+                        <PdfExportButton
+                            chapterNumber={chapterNum}
+                            chapterTitle={lesson.title}
+                            chapterUrdu={lesson.translation?.urduTitle || "یہ چیپٹر"}
+                            variant="header"
+                        />
+                    </div>
 
                     <div className="flex flex-col gap-4 lg:gap-6">
                         <h1 className="text-3xl lg:text-5xl font-bold text-text-PRIMARY">

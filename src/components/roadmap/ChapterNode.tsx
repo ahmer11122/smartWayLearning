@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { PdfExportButton } from "@/components/pdf/PdfExportButton";
 
 export interface ChapterData {
     slug: string;
@@ -87,7 +88,13 @@ export default function ChapterNode({ chapter, index }: ChapterNodeProps) {
 
                 {/* Action Indicator */}
                 {!isLocked && (
-                    <div className="flex items-center">
+                    <div className="flex items-center gap-3">
+                        <PdfExportButton
+                            chapterNumber={chapter.chapterNumber}
+                            chapterTitle={chapter.title}
+                            chapterUrdu={chapter.urduTitle}
+                            variant="compact"
+                        />
                         <ChevronRight className="w-6 h-6 text-stone-300 group-hover:text-sky-500 transition-all group-hover:translate-x-1 flex-shrink-0" />
                     </div>
                 )}

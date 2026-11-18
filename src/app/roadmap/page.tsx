@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, GraduationCap } from "lucide-react";
 import ChapterNode, { ChapterData } from "@/components/roadmap/ChapterNode";
+import { PdfExportButton } from "@/components/pdf/PdfExportButton";
 
 // Mock data - will be replaced with real data from backend
 const chapters: ChapterData[] = [
@@ -82,9 +83,23 @@ export default function RoadmapPage() {
                         <span className="font-medium text-sm">Back to Institute</span>
                     </Link>
 
-                    <h1 className="text-3xl lg:text-4xl font-bold text-text-PRIMARY">
-                        Complete Course
-                    </h1>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <div>
+                            <h1 className="text-3xl lg:text-4xl font-bold text-text-PRIMARY">
+                                Complete Course
+                            </h1>
+                            <p className="text-sm text-text-SECONDARY mt-1">
+                                Master forex trading step-by-step with bilingual guidance
+                            </p>
+                        </div>
+
+                        <PdfExportButton
+                            chapterNumber={1}
+                            chapterTitle="Complete Master Course"
+                            chapterUrdu="مکمل فاریکس نصاب"
+                            variant="roadmap"
+                        />
+                    </div>
                 </div>
             </header>
 

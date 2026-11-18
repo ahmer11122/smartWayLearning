@@ -74,3 +74,230 @@
     background: var(--color-text-TERTIARY);
   }
 }
+
+/* Print optimization styles for PDF Export */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm;
+    @top-left {
+      content: "Smart Way Learning Institute";
+      font-family: var(--font-sans), sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      color: #78716c;
+    }
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-family: var(--font-sans), sans-serif;
+      font-size: 7.5pt;
+      color: #78716c;
+    }
+  }
+
+  @page bare {
+    margin: 16mm 14mm;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  .cover,
+  .certificate {
+    page: bare;
+  }
+
+  @page ch1 {
+    @top-right {
+      content: "Ch 1 · Introduction to Markets";
+      font-family: var(--font-sans), sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      color: #78716c;
+    }
+  }
+  .ch-1 { page: ch1; }
+
+  @page ch2 {
+    @top-right {
+      content: "Ch 2 · Basic Forex Course";
+      font-family: var(--font-sans), sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      color: #78716c;
+    }
+  }
+  .ch-2 { page: ch2; }
+
+  @page ch3 {
+    @top-right {
+      content: "Ch 3 · MT5 Execution & Advanced";
+      font-family: var(--font-sans), sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      color: #78716c;
+    }
+  }
+  .ch-3 { page: ch3; }
+
+  @page practice {
+    @top-right {
+      content: "Practice Pack · Field Manual";
+      font-family: var(--font-sans), sans-serif;
+      font-weight: 600;
+      font-size: 7pt;
+      color: #78716c;
+    }
+  }
+  .practice-pack { page: practice; }
+
+  /* Bounded full sheets: A4 height (297mm) - 32mm margins - 1mm tolerance = 264mm */
+  .sheet {
+    height: calc(297mm - 33mm) !important;
+    max-height: calc(297mm - 33mm) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  /* The certificate is the terminal document element and must NEVER break after */
+  .certificate,
+  footer.certificate {
+    page: bare !important;
+    height: calc(297mm - 38mm) !important;
+    max-height: calc(297mm - 38mm) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .sheet:last-child {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Reset body and html margins to avoid phantom blank pages in Chromium */
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #1c1917 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .no-print,
+  .screen-only {
+    display: none !important;
+  }
+
+  /* Page break utilities - strictly controlled */
+  .pdf-page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .pdf-page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  /* Atomic units: prevent splitting inside small elements */
+  .pdf-avoid-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Headings must never be orphaned at the bottom of a page */
+  h1,
+  h2,
+  h3,
+  h4,
+  .topic-header,
+  .question-header {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Table print optimization: allow multi-page tables while preserving rows and repeating headers */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Prevent widow and orphan lines in text */
+  p,
+  .urdu-text-block {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Urdu & Latin Typography Optimization */
+  [lang="ur"],
+  .font-urdu {
+    text-align: start;
+    hyphens: none;
+    letter-spacing: 0 !important;
+    line-height: 1.95;
+  }
+
+  .latin {
+    unicode-bidi: isolate;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  /* Textbook styling tokens */
+  :root {
+    --ink: #1c1917;
+    --muted: #57534e;
+    --rule: #e7e5e4;
+    --tint: #fafaf9;
+    --accent: #0ea5e9;
+  }
+
+  .mono {
+    --muted: #44403c;
+    --rule: #a8a29e;
+    --tint: #ffffff;
+    --accent: #000000;
+  }
+
+  .note { border-inline-start: 4px solid var(--accent); }
+  .warn { border-inline-start: 4px double var(--accent); }
+  .ok { border-inline-start: 4px dashed var(--accent); }
+
+  /* Serif display for textbook headings */
+  .font-display,
+  .font-serif-heading {
+    font-family: var(--font-display), Georgia, serif;
+  }
+
+  /* Force background colors and gradients in print */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
