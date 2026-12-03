@@ -54,14 +54,22 @@ export default function ChapterNode({ chapter, index }: ChapterNodeProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.05, ...SPRING_TACTILE }}
             whileHover={!isLocked ? { y: -2 } : {}}
-            className={`group relative overflow-hidden bg-bg-SURFACE border rounded-xl transition-all duration-300
+            className={`group relative overflow-hidden bg-bg-SURFACE border rounded-xl transition-[border-color,box-shadow] duration-200
                 ${isLocked
                     ? "border-stone-200 opacity-50 cursor-not-allowed"
                     : "border-stone-200 hover:border-sky-300 hover:shadow-sm"
                 }
             `}
         >
-            <div className="flex flex-col lg:flex-row lg:items-center gap-6 p-6 lg:p-8">
+            {!isLocked && (
+                <Link
+                    href={`/lesson/${chapter.slug}`}
+                    className="absolute inset-0 z-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+                    aria-label={`Open ${chapter.title}`}
+                />
+            )}
+
+            <div className="flex flex-col lg:flex-row lg:items-center gap-6 p-6 lg:p-8 pointer-events-none">
                 {/* Chapter Number */}
                 <div className="flex-shrink-0">
                     <div className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-1">Chapter</div>
@@ -88,26 +96,19 @@ export default function ChapterNode({ chapter, index }: ChapterNodeProps) {
 
                 {/* Action Indicator */}
                 {!isLocked && (
-                    <div className="flex items-center gap-3">
+                    <div className="relative z-10 flex items-center gap-3 pointer-events-auto">
                         <PdfExportButton
                             chapterNumber={chapter.chapterNumber}
                             chapterTitle={chapter.title}
                             chapterUrdu={chapter.urduTitle}
                             variant="compact"
                         />
-                        <ChevronRight className="w-6 h-6 text-stone-300 group-hover:text-sky-500 transition-all group-hover:translate-x-1 flex-shrink-0" />
+                        <ChevronRight className="w-6 h-6 text-stone-300 group-hover:text-sky-500 transition-all group-hover:translate-x-1 flex-shrink-0 pointer-events-none" />
                     </div>
                 )}
             </div>
         </motion.div>
     );
 
-    // Wrap in Link if not locked
-    return isLocked ? (
-        CardContent
-    ) : (
-        <Link href={`/lesson/${chapter.slug}`} className="block">
-            {CardContent}
-        </Link>
-    );
+    return CardContent;
 }

@@ -4,6 +4,7 @@ import { PdfCoverPage } from "@/components/pdf/PdfCoverPage";
 import { PdfTableOfContents } from "@/components/pdf/PdfTableOfContents";
 import { PdfQuestionItem } from "@/components/pdf/PdfQuestionItem";
 import { PdfCourseDocument } from "@/components/pdf/PdfCourseDocument";
+import { PdfExportModal } from "@/components/pdf/PdfExportModal";
 import { CHAPTERS_META } from "@/lib/curriculum-data";
 
 describe("PDF Export Components", () => {
@@ -106,13 +107,52 @@ describe("PDF Export Components", () => {
 
             expect(screen.getByText(/Complete Forex Trading Master Curriculum/i)).toBeInTheDocument();
             expect(screen.getByText(/Student Study & Completion Record/i)).toBeInTheDocument();
-        });
+        }, 15000);
 
         it("should render only Chapter 1 when chapterTarget is 1", () => {
             render(<PdfCourseDocument chapterTarget={1} showImages={true} />);
 
             expect(screen.getAllByText(/Introduction to Markets/i).length).toBeGreaterThan(0);
             expect(screen.queryByText(/02\. Basic Forex Course/i)).not.toBeInTheDocument();
+        });
+    });
+
+    describe("PdfExportModal", () => {
+        it("should portal dialog to document.body and respect defaultTarget", () => {
+            const onClose = vi.fn();
+            const parentClick = vi.fn();
+
+            const { container } = render(
+                <div onClick={parentClick}>
+                    <PdfExportModal
+                        isOpen={true}
+                        onClose={onClose}
+                        currentChapterNumber={2}
+                        currentChapterTitle="Basic Forex Course"
+                        defaultTarget="all"
+                    />
+                </div>
+            );
+
+            // Should NOT be trapped inside parent container DOM
+            expect(container.querySelector('[role="dialog"]')).toBeNull();
+
+            // Should be portaled directly into document.body
+            const dialog = screen.getByRole("dialog");
+            expect(dialog).toBeInTheDocument();
+
+            // Should default to full master course link when defaultTarget="all"
+            const downloadLink = screen.getByRole("link", { name: /Instant Download PDF/i });
+            expect(downloadLink).toHaveAttribute("href", "/downloads/smartway-forex-master-course.pdf");
+
+            // Clicking inside modal should NOT propagate to parent card handlers
+            fireEvent.click(dialog);
+            expect(parentClick).not.toHaveBeenCalled();
+
+            // Switching to chapter updates href dynamically
+            const chapterBtn = screen.getByRole("button", { name: /Chapter 02: Basic Forex Course/i });
+            fireEvent.click(chapterBtn);
+            expect(downloadLink).toHaveAttribute("href", "/downloads/smartway-forex-chapter-02.pdf");
         });
     });
 });

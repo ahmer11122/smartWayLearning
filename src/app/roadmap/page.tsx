@@ -95,9 +95,10 @@ export default function RoadmapPage() {
 
                         <PdfExportButton
                             chapterNumber={1}
-                            chapterTitle="Complete Master Course"
-                            chapterUrdu="مکمل فاریکس نصاب"
+                            chapterTitle="Introduction to Markets"
+                            chapterUrdu="مارکیٹوں کا تعارف"
                             variant="roadmap"
+                            defaultTarget="all"
                         />
                     </div>
                 </div>
